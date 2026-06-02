@@ -4,19 +4,26 @@ on:
     branches:
       - develop
 jobs:
-  pr_dev_job:
+  pr_dev_job: #no two jobs will run on the same runner
     runs-on: ubuntu-latest
-    steps:
-      - name: Clone Repository
-        uses: actions/checkout@v6
+    steps:  
+      - name: Clone Repository  #repositories are placed on the repositories server, we need to clone it to the github runner(github manages runners) checkout -> clone the repo and change the directory (CD).
+        uses: actions/checkout@v6 #"uses" readymade workflow , actions-> readimade workflow, Actions-> automation platform
       - name: Install Project Dependencies
-        run: npm ci
+        run: npm ci   #"run" shell command pass on the OS of the runner, ci -> clean installation install the Dependencies which are in package.json
+
+        #installing lintin my HTML files 
       - name: Lint HTML Filesx
         run: npx htmlhint **/*.html
+        #lintin my CSS
       - name: Lint CSS Files
         run: npx stylelint **/*.css
+
+        #building our website on runner
       - name: Build Website
         run: npx parcel build "source/index.html" --dist-dir "dist" --public-url "/"
+
+        
       - name: Build Docker Image
         run: docker image build . -t imranucp/seg1w12b:v01
       - name: See the Image
@@ -24,7 +31,7 @@ jobs:
       - name: Login to Docker Hub
         uses: docker/login-action@v4
         with:
-          username: ${{ vars.DOCKERHUB_USERNAME }}
+          username: ${{ vars.DOCKERHUB_USERNAME }}  "$-> expression syntax -> replacing value on the runtime"
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Push Docker Image on the Docker Hub
         run: docker image push imranucp/seg1w12b:v01
