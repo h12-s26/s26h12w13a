@@ -34,4 +34,4 @@ jobs:
           username: ${{ vars.DOCKERHUB_USERNAME }}  #$-> expression syntax -> replacing value on the runtime"
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Push Docker Image on the Docker Hub
-        run: docker image push shahrozbutt/seg1w12b:v01
+        run: docker image push shahrozbutt/seg1w12b:v01 
